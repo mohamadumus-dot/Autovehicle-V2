@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autovehicle</title>
+  
+  <style>
+    :root{
+      --bg: #f0f0f0;
+      --card: #fff;
+      --text: #333;
+      --muted: #555;
+      --primary: #007BFF;
+      --primary-dark: #0056b3;
+      --accent: #ffd700;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: #004080;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header .brand { font-size: 1.6rem; font-weight: 700; }
+    nav a {
+      color: #fff; text-decoration: none; margin: 0 12px; font-weight: 600;
+    }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    h1 { text-align: center; margin: 8px 0 12px; font-size: 2rem; color: #222; }
+    p.lead { text-align: center; color: var(--muted); margin-bottom: 28px; }
+
+    /* Раздел Overview */
+    #overview-models {
+      padding: 40px 20px;
+      background: #fafafa;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    #overview-models h2 { text-align: center; margin-bottom: 24px; font-size: 2rem; }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,.08);
+      transition: transform .25s ease, box-shadow .25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(0,0,0,.12); }
+
+    .card-img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+    .card-content { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .card-content h3 { margin: 0; font-size: 1.1rem; color: #333; }
+    .card-content p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    .btn {
+      display: inline-block; align-self: flex-start;
+      padding: 9px 12px; background: var(--primary); color: #fff;
+      text-decoration: none; border-radius: 6px; font-weight: 700;
+      transition: background .25s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+
+    /* Разделы советы/новости/контакты */
+    section { padding: 40px 20px; }
+
+    h2.section-title { text-align: center; margin-bottom: 20px; font-size: 2rem; color: #222; }
+
+    #tips ul { max-width: 800px; margin: 0 auto; padding-left: 20px; }
+    #tips li { margin-bottom: 12px; font-size: 1.05rem; color: var(--muted); }
+
+    .news-items { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .news-item { background: #fff; padding: 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .news-item h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .news-item p { margin: 0; color: var(--muted); }
+
+    #contacts { text-align: center; }
+    #contact-form { max-width: 640px; margin: 0 auto; display: grid; gap: 10px; padding: 0 10px; }
+    #contact-form input, #contact-form textarea {
+      padding: 12px; border: 1px solid #ccc; border-radius: 6px; width: 100%;
+    }
+    #contact-form button { padding: 12px 18px; background: #28a745; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    #contact-form button:hover { background: #218838; }
+
+    footer { background:#222; color:#fff; text-align:center; padding: 20px; margin-top: 40px; }
+
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; text-align: center; }
+      nav { width: 100%; display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+      main { padding: 14px; }
+      .cards-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header style="background: #004080; color: white; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;">
+  <div style="font-size: 1.8rem; font-weight: bold;">
+    Autovehicle
+  </div>
+  <nav>
+    <a href="index.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Главная</a>
+    <a href="Советы.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Советы</a>
+    <a href="Новости.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Новости</a>
+    <a href="Контакты.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Контакты</a>
+    <a href="Регистрация.html" style="color: #ffd700; text-decoration: none; margin: 0 15px; font-weight: 700;">Регистрация</a>
+  </nav>
+</header>
+
+  <main>
+    <h1>Добро пожаловать в наш автосалон!</h1>
+    <p>Здесь вы найдете лучшие модели автомобилей по выгодным ценам.</p>
+
+    <!-- Раздел "Обзор моделей" -->
+<section id="overview-models" aria-labelledby="overview-models-title" style="padding: 40px 20px; background:#fafafa;">
+  <h2 id="overview-models-title" style="text-align:center; font-size:2rem; color:#222; margin-bottom:20px;">Обзор моделей</h2>
+  <div class="cards-container" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:20px; align-items:stretch;">
+    <!-- Карточка 1 -->
+    <article class="card" aria-label="Toyota Prius XW20 2008" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/5042723/e67f8e47ea9d2252db2604f8a26d2f53/1200x900" alt="Toyota Prius XW20 2008" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Toyota Prius XW20 2008</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Toyota Prius 2008 года — автомобиль второго поколения (XW20) в кузове лифтбек. Дата выпуска: 2023
+        </p>
+        <a href="https://auto.ru/cars/used/sale/toyota/prius/1131792156-420d30a8/" class="btn" aria-label="Подробнее о Toyota Prius" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 2 -->
+    <article class="card" aria-label="Mercedes-Benz S-Класс 380 II (W126) 1983" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/2156914/91075b97d745863015ead9f078d1e6df/832x624" alt="Mercedes-Benz S-Класс 380 II (W126) 1983" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Mercedes-Benz S-Класс 380 II (W126) 1983</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Представительский класс, выпуск 1979–1985. Доступен в кузове седан.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/mercedes/s_klasse/1128290535-280b1bdf/?ysclid=mn2xp81gw4429997931" class="btn" aria-label="Подробнее о Mercedes-Benz S-Класс" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 3 -->
+    <article class="card" aria-label="Chevrolet Camaro III" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/2128412/efa7408d642516fad357fb5fd6453c47/1200x900" alt="Chevrolet Camaro III" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Chevrolet Camaro III</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Купе S-класса с задним приводом. Год выпуска: 1982.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/chevrolet/camaro/1128087635-d676cf41/" class="btn" aria-label="Подробнее о Chevrolet Camaro III" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 4 -->
+    <article class="card" aria-label="Pontiac GTO 2006" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-verba/1604130/2a000001869df5fe4d54769d1c9c234aa7ac/cattouchret" alt="Pontiac GTO 2006" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Pontiac GTO 2006</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Заднеприводный спортивный автомобиль пятого поколения. Год выпуска: 2006.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/pontiac/gto/1119858959-fcb9668c/" class="btn" aria-label="Подробнее о Pontiac GTO" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Карта автосалона/сервиса -->
+<div style="width:100%; height:400px; margin-top:20px;">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.760492710939!2d37.57867741563089!3d55.715889680546066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a54f0f3d5d9%3A0x5d0f0f4a4c9a87b!2z0J_QvtC70YzQvdC-0LvQvtCyIOKcqOG6rOG6rOGLiA!5e0!3m2!1sru!2sru!4v1615656161616!5m2!1sru!2sru" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy">
+  </iframe>
+</div>
+  <footer style="background:#222; color:#fff; text-align:center; padding:20px; margin-top:40px;">
+    <p>&copy; 2026 Мой автосайт. Все права защищены.</p>
+  </footer>
+</body>
+</html>
